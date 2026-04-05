@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Affiche - Chaque goutte compte</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e6f7ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .affiche {
+            max-width: 800px;
+            width: 100%;
+            background: linear-gradient(135deg, #e6f7ff, #d4eefe);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            text-align: center;
+            border: 3px solid #3a9fd1;
+        }
+        .goutte {
+            font-size: 5rem;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        h1 {
+            font-size: 3rem;
+            color: #1a6b8a;
+            margin: 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .sous-titre {
+            font-size: 1.2rem;
+            color: #3a9fd1;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        .citation {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c88b5;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .gestes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .geste {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .geste:hover {
+            transform: scale(1.02);
+        }
+        .geste-emoji {
+            font-size: 2rem;
+        }
+        .geste-text {
+            text-align: left;
+            flex: 1;
+        }
+        .geste-title {
+            font-weight: bold;
+            color: #1a6b8a;
+        }
+        .geste-economie {
+            font-size: 0.8rem;
+            color: #059669;
+        }
+        .objectif {
+            background: linear-gradient(135deg, #3a9fd1, #2c88b5);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+        .objectif-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        .cta {
+            background: white;
+            border-radius: 50px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1a6b8a;
+        }
+        .url {
+            font-size: 1.1rem;
+            color: #3a9fd1;
+            margin-top: 20px;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #3a9fd1;
+            color: #1a6b8a;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .affiche {
+                box-shadow: none;
+                border: 2px solid #3a9fd1;
+                page-break-after: avoid;
+            }
+            .geste {
+                break-inside: avoid;
+            }
+        }
+        @media (max-width: 600px) {
+            .gestes {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .affiche {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="affiche">
+        <div class="goutte">💧</div>
+        <h1>CHAQUE GOUTTE COMPTE</h1>
+        <div class="sous-titre">"L'eau que tu économises aujourd'hui est celle qui manquera demain"</div>
+
+        <div class="citation">
+            💙 Ensemble, préservons la ressource la plus précieuse de notre planète 💙
+        </div>
+
+        <div class="gestes">
+            <div class="geste">
+                <div class="geste-emoji">🚿</div>
+                <div class="geste-text">
+                    <div class="geste-title">Douche de 5 minutes</div>
+                    <div class="geste-economie">⚡ Économie : 60L par jour</div>
+                </div>
+            </div>
+            <div class="geste">
+                <div class="geste-emoji">🚰</div>
+                <div class="geste-text">
+                    <div class="geste-title">Fermer le robinet</div>
+                    <div class="geste-economie">⚡ Économie : 12L par jour</div>
+                </div>
+            </div>
+            <div class="geste">
+                <div class="geste-emoji">🌱</div>
+                <div class="geste-text">
+                    <div class="geste-title">Arroser le soir</div>
+                    <div class="geste-economie">⚡ Économie : 100L par semaine</div>
+                </div>
+            </div>
+            <div class="geste">
+                <div class="geste-emoji">🧺</div>
+                <div class="geste-text">
+                    <div class="geste-title">Machine pleine</div>
+                    <div class="geste-economie">⚡ Économie : 30L par lavage</div>
+                </div>
+            </div>
+            <div class="geste">
+                <div class="geste-emoji">🚽</div>
+                <div class="geste-text">
+                    <div class="geste-title">Double chasse d'eau</div>
+                    <div class="geste-economie">⚡ Économie : 20L par jour</div>
+                </div>
+            </div>
+            <div class="geste">
+                <div class="geste-emoji">🍽️</div>
+                <div class="geste-text">
+                    <div class="geste-title">Lavage en bac</div>
+                    <div class="geste-economie">⚡ Économie : 40L par repas</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="objectif">
+            <div>🎯 OBJECTIF QUOTIDIEN</div>
+            <div class="objectif-number">90 Litres / personne</div>
+            <div>Consommation moyenne actuelle : 150-200L</div>
+        </div>
+
+        <div class="cta">
+            📊 CALCULE TA CONSOMMATION<br>
+            📅 RELEVE LE DÉFI 7 JOURS<br>
+            🏆 DEVIENS AMBASSADEUR DE L'EAU
+        </div>
+
+        <div class="url">
+            🌐 www.aquaeco.tn | 📧 contact@aquaeco.tn
+        </div>
+
+        <div class="footer">
+            💙 AGISSONS ENSEMBLE - CHAQUE GESTE COMPTE 💙
+        </div>
+    </div>
+</body>
+</html>

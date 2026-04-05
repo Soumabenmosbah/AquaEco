@@ -1,0 +1,816 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e6f7ff 0%, #d4eefe 100%);
+    color: #1a6b8a;
+    transition: all 0.3s ease;
+    line-height: 1.6;
+}
+
+body.dark-mode {
+    background: linear-gradient(135deg, #0f2e3a 0%, #1a3f4f 100%);
+    color: #b8e1f0;
+}
+
+body.dark-mode .tip-card, 
+body.dark-mode .blog-card, 
+body.dark-mode .calc-container,
+body.dark-mode .quiz-container,
+body.dark-mode .ranking-card,
+body.dark-mode .weather-card,
+body.dark-mode .challenge-tracker {
+    background: linear-gradient(135deg, #1a4f62, #123d4d);
+    color: #cceef7;
+    border: 1px solid #2a6b82;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #5bb8e8, #3a9fd1);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(58,159,209,0.3);
+    transition: transform 0.3s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+header {
+    background: linear-gradient(135deg, #5bb8e8, #3a9fd1, #2c88b5);
+    color: white;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(58,159,209,0.2);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    padding: 8px 12px;
+    border-radius: 25px;
+}
+
+.nav-links a:hover {
+    background: rgba(255,255,255,0.25);
+    transform: translateY(-2px);
+}
+
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(120deg, #c5e8ff, #b3e0fc);
+}
+
+body.dark-mode .hero {
+    background: linear-gradient(120deg, #0f3a4a, #1a4f62);
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 280px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.counter-box {
+    background: rgba(255,255,255,0.95);
+    padding: 1.5rem;
+    border-radius: 25px;
+    margin-top: 2rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(92,184,232,0.2);
+}
+
+.big-counter {
+    font-size: 3.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #3a9fd1, #2c88b5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-image {
+    flex: 1;
+    min-width: 280px;
+}
+
+.comparison-card {
+    background: white;
+    border-radius: 25px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(92,184,232,0.2);
+    text-align: center;
+}
+
+.comparison-title {
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #3a9fd1;
+}
+
+.comparison-images {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.waste-box img, .save-box img {
+    width: 150px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.arrow {
+    font-size: 1.5rem;
+    color: #3a9fd1;
+}
+
+.water-weather {
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, #e6f7ff, #d4eefe);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #1a6b8a;
+}
+
+.weather-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.weather-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(92,184,232,0.15);
+    transition: transform 0.3s;
+}
+
+.weather-card:hover {
+    transform: translateY(-5px);
+}
+
+.weather-icon {
+    font-size: 2rem;
+}
+
+.weather-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #3a9fd1;
+    margin: 0.5rem 0;
+}
+
+.weather-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.critique {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.warning {
+    background: #fed7aa;
+    color: #ea580c;
+}
+
+.good {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.calculator {
+    padding: 3rem 2rem;
+}
+
+.calc-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(92,184,232,0.15);
+}
+
+.calc-inputs {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.input-icon {
+    font-size: 1.2rem;
+}
+
+.calc-inputs input {
+    padding: 0.8rem;
+    border-radius: 12px;
+    border: 2px solid #b3e0fc;
+    width: 100px;
+    font-size: 1rem;
+}
+
+.calc-inputs button {
+    background: linear-gradient(135deg, #5bb8e8, #3a9fd1);
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.3s;
+}
+
+.calc-inputs button:hover {
+    transform: scale(1.02);
+}
+
+.calc-result {
+    flex: 1;
+    background: linear-gradient(135deg, #e6f7ff, #d4eefe);
+    padding: 1.5rem;
+    border-radius: 20px;
+}
+
+.result-badge {
+    background: #3a9fd1;
+    color: white;
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #cce7f2;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 1rem 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #5bb8e8, #3a9fd1);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.equivalence {
+    margin-top: 1rem;
+    padding: 0.8rem;
+    background: white;
+    border-radius: 12px;
+    font-size: 0.9rem;
+}
+
+.tips {
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, #e6f7ff, #d4eefe);
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.tip-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 25px;
+    box-shadow: 0 5px 15px rgba(92,184,232,0.15);
+    transition: all 0.3s;
+}
+
+.tip-card:hover {
+    transform: translateY(-5px);
+}
+
+.tip-card h3 {
+    margin-bottom: 1rem;
+}
+
+.before-after {
+    margin: 1rem 0;
+}
+
+.before {
+    background: #ffcdd2;
+    padding: 0.8rem;
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+    color: #c62828;
+}
+
+.after {
+    background: #c8e6df;
+    padding: 0.8rem;
+    border-radius: 10px;
+    color: #2e7d64;
+}
+
+.timer-section {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #5bb8e8, #3a9fd1);
+    border-radius: 25px;
+    color: white;
+    text-align: center;
+}
+
+.timer-display {
+    font-size: 3rem;
+    font-family: monospace;
+    font-weight: bold;
+    margin: 1rem 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 0.5rem;
+}
+
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+}
+
+.timer-btn {
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.3s;
+}
+
+.timer-btn.start {
+    background: #22c55e;
+    color: white;
+}
+
+.timer-btn.stop {
+    background: #ef4444;
+    color: white;
+}
+
+.timer-btn.reset {
+    background: #f59e0b;
+    color: white;
+}
+
+.timer-btn:hover {
+    transform: scale(1.05);
+}
+
+.quiz {
+    padding: 3rem 2rem;
+}
+
+.quiz-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(92,184,232,0.15);
+}
+
+.question {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.options button {
+    background: linear-gradient(135deg, #5bb8e8, #3a9fd1);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.options button:hover {
+    transform: scale(1.05);
+}
+
+.score {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 1rem 0;
+    color: #3a9fd1;
+}
+
+.btn-next {
+    background: #2c88b5;
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 40px;
+    cursor: pointer;
+}
+
+.challenge {
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, #e6f7ff, #d4eefe);
+}
+
+.challenge-tracker {
+    background: white;
+    padding: 2rem;
+    border-radius: 25px;
+    margin-bottom: 2rem;
+}
+
+.days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+.day-check {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    background: #e6f7ff;
+    padding: 0.8rem;
+    border-radius: 15px;
+}
+
+.day-check input {
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    accent-color: #3a9fd1;
+}
+
+.share-box {
+    display: flex;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.share-box input {
+    flex: 1;
+    padding: 0.8rem;
+    border-radius: 25px;
+    border: 1px solid #b3e0fc;
+}
+
+.share-box button {
+    background: linear-gradient(135deg, #5bb8e8, #3a9fd1);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 40px;
+    cursor: pointer;
+}
+
+.comments ul {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.comments li {
+    background: #e6f7ff;
+    padding: 0.8rem;
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+}
+
+.ranking {
+    padding: 3rem 2rem;
+}
+
+.ranking-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+}
+
+.ranking-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 20px;
+    text-align: center;
+    min-width: 160px;
+    box-shadow: 0 5px 15px rgba(92,184,232,0.15);
+}
+
+.medal {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.ranking-card.gold {
+    border: 2px solid #fbbf24;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+}
+
+.ranking-card.silver {
+    border: 2px solid #94a3b8;
+    background: linear-gradient(135deg, #f1f5f9, #cbd5e1);
+}
+
+.ranking-card.bronze {
+    border: 2px solid #d97706;
+    background: linear-gradient(135deg, #fed7aa, #fdba74);
+}
+
+.ranking-name {
+    font-weight: bold;
+}
+
+.ranking-liters {
+    font-size: 0.9rem;
+    color: #3a9fd1;
+}
+
+.add-score {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.add-score input {
+    padding: 0.8rem;
+    margin: 0.5rem;
+    border-radius: 12px;
+    border: 2px solid #b3e0fc;
+}
+
+.add-score button {
+    background: linear-gradient(135deg, #5bb8e8, #3a9fd1);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 40px;
+    cursor: pointer;
+}
+
+.blog {
+    padding: 3rem 2rem;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.blog-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(92,184,232,0.15);
+}
+
+.blog-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.blog-card a {
+    color: #3a9fd1;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+.download-section {
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, #5bb8e8, #3a9fd1);
+    color: white;
+    text-align: center;
+}
+
+.download-cards {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.download-card {
+    background: white;
+    color: #3a9fd1;
+    padding: 1rem 1.5rem;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.3s;
+}
+
+.download-card:hover {
+    transform: scale(1.05);
+}
+
+.pdf-note {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+.chatbot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 280px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+.chat-header {
+    background: linear-gradient(135deg, #5bb8e8, #3a9fd1);
+    color: white;
+    padding: 1rem;
+    border-radius: 20px 20px 0 0;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-avatar {
+    font-size: 1.2rem;
+}
+
+.chat-body {
+    padding: 1rem;
+    display: none;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.chat-body.open {
+    display: flex;
+}
+
+.chat-message {
+    background: #e6f7ff;
+    padding: 0.8rem;
+    border-radius: 15px;
+    margin-bottom: 0.5rem;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 0.8rem;
+    border-radius: 25px;
+    border: 1px solid #b3e0fc;
+}
+
+.chat-input-area button {
+    background: linear-gradient(135deg, #5bb8e8, #3a9fd1);
+    color: white;
+    border: none;
+    padding: 0.8rem 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+footer {
+    background: linear-gradient(135deg, #2c88b5, #1a6b8a);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+}
+
+.footer-icon {
+    font-size: 1.5rem;
+}
+
+.footer-small {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-top: 0.5rem;
+}
+
+.btn-small {
+    background: linear-gradient(135deg, #5bb8e8, #3a9fd1);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 0.2rem;
+}
+
+.btn-reset {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    .weather-dashboard {
+        grid-template-columns: 1fr 1fr;
+    }
+    .timer-display {
+        font-size: 2rem;
+    }
+}

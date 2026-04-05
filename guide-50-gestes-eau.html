@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Guide des 50 gestes - Économiser l'eau</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e6f7ff;
+            padding: 40px 20px;
+        }
+        .pdf-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c88b5;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #5bb8e8;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+        .intro {
+            background: linear-gradient(135deg, #5bb8e8, #3a9fd1);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .section {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+        .section-title {
+            background: #d4eefe;
+            color: #1a6b8a;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        .geste-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .geste-item {
+            background: #f0f9ff;
+            padding: 10px 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid #3a9fd1;
+        }
+        .geste-number {
+            background: #3a9fd1;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .geste-text {
+            flex: 1;
+        }
+        .impact-box {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            border: 2px solid #059669;
+        }
+        .impact-box h3 {
+            color: #059669;
+            margin-bottom: 10px;
+        }
+        .impact-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #059669;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #d4eefe;
+            color: #5bb8e8;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .pdf-container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pdf-container">
+        <h1>💧 GUIDE DES 50 GESTES</h1>
+        <div class="subtitle">Pour économiser l'eau au quotidien</div>
+        
+        <div class="intro">
+            <p>🌍 Chaque geste compte ! En appliquant ces 50 astuces, tu peux économiser jusqu'à 80 000 litres d'eau par an. Soit l'équivalent de 1 000 baignoires ! 🛁</p>
+        </div>
+
+        <!-- SECTION 1 : SALLE DE BAIN -->
+        <div class="section">
+            <div class="section-title">🚿 SALLE DE BAIN (10 gestes)</div>
+            <div class="geste-list">
+                <div class="geste-item"><div class="geste-number">1</div><div class="geste-text">Douche de 5 minutes max (économise 60L)</div></div>
+                <div class="geste-item"><div class="geste-number">2</div><div class="geste-text">Coupe l'eau pendant le savonnage</div></div>
+                <div class="geste-item"><div class="geste-number">3</div><div class="geste-text">Récupère l'eau froide en attendant la douche chaude</div></div>
+                <div class="geste-item"><div class="geste-number">4</div><div class="geste-text">Installe un mousseur sur le robinet</div></div>
+                <div class="geste-item"><div class="geste-number">5</div><div class="geste-text">Ferme le robinet en te brossant les dents</div></div>
+                <div class="geste-item"><div class="geste-number">6</div><div class="geste-text">Répare les fuites immédiatement</div></div>
+                <div class="geste-item"><div class="geste-number">7</div><div class="geste-text">Chasse d'eau à double débit</div></div>
+                <div class="geste-item"><div class="geste-number">8</div><div class="geste-text">Mets une bouteille d'eau dans le réservoir</div></div>
+                <div class="geste-item"><div class="geste-number">9</div><div class="geste-text">Privilégie les bains rapides</div></div>
+                <div class="geste-item"><div class="geste-number">10</div><div class="geste-text">Utilise un sablier dans la douche</div></div>
+            </div>
+        </div>
+
+        <!-- SECTION 2 : CUISINE -->
+        <div class="section">
+            <div class="section-title">🍽️ CUISINE (10 gestes)</div>
+            <div class="geste-list">
+                <div class="geste-item"><div class="geste-number">11</div><div class="geste-text">Lave la vaisselle dans un bac</div></div>
+                <div class="geste-item"><div class="geste-number">12</div><div class="geste-text">Fais tremper avant de frotter</div></div>
+                <div class="geste-item"><div class="geste-number">13</div><div class="geste-text">Utilise un lave-vaisselle plein</div></div>
+                <div class="geste-item"><div class="geste-number">14</div><div class="geste-text">Récupère l'eau de cuisson pour les plantes</div></div>
+                <div class="geste-item"><div class="geste-number">15</div><div class="geste-text">Décongèle au frigo pas sous l'eau</div></div>
+                <div class="geste-item"><div class="geste-number">16</div><div class="geste-text">Nettoie les légumes dans un saladier</div></div>
+                <div class="geste-item"><div class="geste-number">17</div><div class="geste-text">Installe un petit récupérateur sur l'évier</div></div>
+                <div class="geste-item"><div class="geste-number">18</div><div class="geste-text">Vérifie les fuites sous l'évier</div></div>
+                <div class="geste-item"><div class="geste-number">19</div><div class="geste-text">Bois l'eau du robinet (moins d'emballage)</div></div>
+                <div class="geste-item"><div class="geste-number">20</div><div class="geste-text">Filtre l'eau plutôt qu'acheter des bouteilles</div></div>
+            </div>
+        </div>
+
+        <!-- SECTION 3 : JARDIN -->
+        <div class="section">
+            <div class="section-title">🌱 JARDIN (10 gestes)</div>
+            <div class="geste-list">
+                <div class="geste-item"><div class="geste-number">21</div><div class="geste-text">Arrose tôt matin ou tard soir</div></div>
+                <div class="geste-item"><div class="geste-number">22</div><div class="geste-text">Installe un récupérateur d'eau de pluie</div></div>
+                <div class="geste-item"><div class="geste-number">23</div><div class="geste-text">Paille le sol pour garder l'humidité</div></div>
+                <div class="geste-item"><div class="geste-number">24</div><div class="geste-text">Choisis des plantes locales résistantes</div></div>
+                <div class="geste-item"><div class="geste-number">25</div><div class="geste-text">Utilise un arrosage goutte-à-goutte</div></div>
+                <div class="geste-item"><div class="geste-number">26</div><div class="geste-text">Récupère l'eau de pluie de la gouttière</div></div>
+                <div class="geste-item"><div class="geste-number">27</div><div class="geste-text">Nettoie les terrasses au balai pas au jet</div></div>
+                <div class="geste-item"><div class="geste-number">28</div><div class="geste-text">Lave la voiture au seau</div></div>
+                <div class="geste-item"><div class="geste-number">29</div><div class="geste-text">Remplis la piscine partiellement</div></div>
+                <div class="geste-item"><div class="geste-number">30</div><div class="geste-text">Installe un programmateur d'arrosage</div></div>
+            </div>
+        </div>
+
+        <!-- SECTION 4 : LESSIVE -->
+        <div class="section">
+            <div class="section-title">🧺 LESSIVE & VAISSELLE (10 gestes)</div>
+            <div class="geste-list">
+                <div class="geste-item"><div class="geste-number">31</div><div class="geste-text">Machine pleine toujours</div></div>
+                <div class="geste-item"><div class="geste-number">32</div><div class="geste-text">Programme éco systématique</div></div>
+                <div class="geste-item"><div class="geste-number">33</div><div class="geste-text">Température basse (30°C)</div></div>
+                <div class="geste-item"><div class="geste-number">34</div><div class="geste-text">Prétraite les taches sans eau</div></div>
+                <div class="geste-item"><div class="geste-number">35</div><div class="geste-text">Rincer rapidement la vaisselle</div></div>
+                <div class="geste-item"><div class="geste-number">36</div><div class="geste-text">Utilise un lave-vaisselle moderne</div></div>
+                <div class="geste-item"><div class="geste-number">37</div><div class="geste-text">Nettoie les filtres régulièrement</div></div>
+                <div class="geste-item"><div class="geste-number">38</div><div class="geste-text">Recycle l'eau du lave-linge pour le jardin</div></div>
+                <div class="geste-item"><div class="geste-number">39</div><div class="geste-text">Choisis un appareil classe A+++</div></div>
+                <div class="geste-item"><div class="geste-number">40</div><div class="geste-text">Lave à la main uniquement le nécessaire</div></div>
+            </div>
+        </div>
+
+        <!-- SECTION 5 : MAISON -->
+        <div class="section">
+            <div class="section-title">🔧 MAISON & EXTRAS (10 gestes)</div>
+            <div class="geste-list">
+                <div class="geste-item"><div class="geste-number">41</div><div class="geste-text">Vérifie les fuites tous les mois</div></div>
+                <div class="geste-item"><div class="geste-number">42</div><div class="geste-text">Installe des compteurs individuels</div></div>
+                <div class="geste-item"><div class="geste-number">43</div><div class="geste-text">Utilise des réducteurs de pression</div></div>
+                <div class="geste-item"><div class="geste-number">44</div><div class="geste-text">Isère les canalisations</div></div>
+                <div class="geste-item"><div class="geste-number">45</div><div class="geste-text">Prends conscience de chaque litre</div></div>
+                <div class="geste-item"><div class="geste-number">46</div><div class="geste-text">Éduque toute la famille</div></div>
+                <div class="geste-item"><div class="geste-number">47</div><div class="geste-text">Fais un audit eau chez toi</div></div>
+                <div class="geste-item"><div class="geste-number">48</div><div class="geste-text">Utilise des toilettes sèches (si possible)</div></div>
+                <div class="geste-item"><div class="geste-number">49</div><div class="geste-text">Composte les déchets (moins d'eau à nettoyer)</div></div>
+                <div class="geste-item"><div class="geste-number">50</div><div class="geste-text">Deviens ambassadeur de l'eau dans ton quartier</div></div>
+            </div>
+        </div>
+
+        <div class="impact-box">
+            <h3>📊 IMPACT GLOBAL</h3>
+            <p>En appliquant ces 50 gestes, tu peux économiser jusqu'à :</p>
+            <div class="impact-number">80 000 litres par an !</div>
+            <p>Soit l'équivalent de <strong>1 000 baignoires</strong> 🛁 ou <strong>4 000 arrosages de jardin</strong> 🌿</p>
+        </div>
+
+        <div class="footer">
+            <p>💙 Chaque goutte compte - Merci d'agir pour notre planète !</p>
+            <p>🌐 www.aquaeco.tn | 📧 contact@aquaeco.tn</p>
+        </div>
+    </div>
+</body>
+</html>

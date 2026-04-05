@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Checklist - Économie d'eau quotidienne</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e6f7ff;
+            padding: 40px 20px;
+        }
+        .checklist-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #5bb8e8, #3a9fd1);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        .info-zone {
+            background: #d4eefe;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #b3e0fc;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #1a6b8a;
+        }
+        .info-value {
+            color: #2c88b5;
+        }
+        .week-grid {
+            padding: 20px 30px;
+        }
+        .week-header {
+            display: grid;
+            grid-template-columns: 120px repeat(7, 1fr);
+            background: #e6f7ff;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-align: center;
+            padding: 12px 0;
+            color: #1a6b8a;
+        }
+        .day-row {
+            display: grid;
+            grid-template-columns: 120px repeat(7, 1fr);
+            margin-bottom: 8px;
+            align-items: center;
+        }
+        .task-name {
+            background: #f0f9ff;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .checkbox-cell {
+            text-align: center;
+        }
+        .checkbox-cell input {
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            accent-color: #3a9fd1;
+        }
+        .task-category {
+            font-size: 0.7rem;
+            color: #5bb8e8;
+            display: block;
+        }
+        .total-row {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .total-label {
+            font-weight: bold;
+            color: #059669;
+        }
+        .total-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #059669;
+        }
+        .footer-notes {
+            padding: 20px 30px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+        .tips {
+            margin-top: 15px;
+            padding: 15px;
+            background: #fef3c7;
+            border-radius: 12px;
+            color: #92400e;
+        }
+        .print-btn {
+            background: #3a9fd1;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 20px auto;
+            display: block;
+            transition: transform 0.3s;
+        }
+        .print-btn:hover {
+            transform: scale(1.05);
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .print-btn {
+                display: none;
+            }
+            .checkbox-cell input {
+                transform: scale(1.2);
+            }
+            .week-header, .day-row {
+                break-inside: avoid;
+            }
+        }
+        @media (max-width: 700px) {
+            .week-header, .day-row {
+                font-size: 0.7rem;
+            }
+            .task-name {
+                font-size: 0.7rem;
+                padding: 8px;
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            .info-zone {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="checklist-container">
+        <div class="header">
+            <h1>✅ CHECKLIST QUOTIDIENNE</h1>
+            <p>Économie d'eau - 7 jours sans gaspillage</p>
+        </div>
+
+        <div class="info-zone">
+            <div class="info-item"><span class="info-label">👤 Nom :</span><span class="info-value">_______________</span></div>
+            <div class="info-item"><span class="info-label">📅 Semaine du :</span><span class="info-value">________ au ________</span></div>
+            <div class="info-item"><span class="info-label">🎯 Objectif :</span><span class="info-value">Moins de 90L/jour</span></div>
+        </div>
+
+        <div class="week-grid">
+            <div class="week-header">
+                <div>📋 ACTIONS</div>
+                <div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div>
+            </div>
+
+            <!-- Ligne 1 : Douche courte -->
+            <div class="day-row">
+                <div class="task-name">🚿 Douche < 5 min <span class="task-category">(économie: 60L)</span></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="douche"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="douche"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="douche"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="douche"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="douche"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="douche"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="douche"></div>
+            </div>
+
+            <!-- Ligne 2 : Robinet fermé -->
+            <div class="day-row">
+                <div class="task-name">🚰 Robinet fermé brossage <span class="task-category">(économie: 12L)</span></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="robinet"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="robinet"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="robinet"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="robinet"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="robinet"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="robinet"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="robinet"></div>
+            </div>
+
+            <!-- Ligne 3 : Vaisselle en bac -->
+            <div class="day-row">
+                <div class="task-name">🍽️ Vaisselle en bac <span class="task-category">(économie: 40L)</span></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="vaisselle"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="vaisselle"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="vaisselle"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="vaisselle"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="vaisselle"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="vaisselle"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="vaisselle"></div>
+            </div>
+
+            <!-- Ligne 4 : Arrosage malin -->
+            <div class="day-row">
+                <div class="task-name">🌱 Arrosage soir/matin <span class="task-category">(économie: 15L/jour)</span></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="arrosage"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="arrosage"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="arrosage"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="arrosage"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="arrosage"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="arrosage"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="arrosage"></div>
+            </div>
+
+            <!-- Ligne 5 : Machine pleine -->
+            <div class="day-row">
+                <div class="task-name">🧺 Machine pleine <span class="task-category">(économie: 30L/lavage)</span></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="machine"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="machine"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="machine"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="machine"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="machine"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="machine"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="machine"></div>
+            </div>
+
+            <!-- Ligne 6 : Pas de fuites -->
+            <div class="day-row">
+                <div class="task-name">🔧 Vérification fuites <span class="task-category">(économie: 30L/jour)</span></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="fuites"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="fuites"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="fuites"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="fuites"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="fuites"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="fuites"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="fuites"></div>
+            </div>
+
+            <!-- Ligne 7 : Eau de pluie -->
+            <div class="day-row">
+                <div class="task-name">💧 Utilisation eau pluie <span class="task-category">(économie: 50L/jour)</span></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="pluie"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="pluie"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="pluie"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="pluie"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="pluie"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="pluie"></div>
+                <div class="checkbox-cell"><input type="checkbox" class="task-check" data-task="pluie"></div>
+            </div>
+        </div>
+
+        <div class="total-row" id="totalRow">
+            <span class="total-label">📊 TOTAL SEMAINE :</span>
+            <span class="total-value" id="totalLiters">0 Litres économisés</span>
+        </div>
+
+        <div class="footer-notes">
+            <div class="info-item"><span class="info-label">✍️ Notes / Observations :</span></div>
+            <div style="margin-top: 10px;"><textarea rows="3" style="width:100%; padding:10px; border-radius:12px; border:1px solid #b3e0fc;" placeholder="Note tes progrès, difficultés, astuces personnelles..."></textarea></div>
+            
+            <div class="tips">
+                💡 <strong>Petits rappels :</strong><br>
+                • Une douche de 5 min au lieu de 15 min = économie de 120L !<br>
+                • Fermer le robinet pendant le brossage = économie de 12L par jour<br>
+                • Récupérer l'eau de pluie = jusqu'à 5000L par an<br>
+                • Un robinet qui goutte = 10 000L par an perdus !
+            </div>
+        </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Imprimer ma checklist</button>
+
+    <script>
+        // Calcul automatique des litres économisés
+        const economies = {
+            douche: 60,
+            robinet: 12,
+            vaisselle: 40,
+            arrosage: 15,
+            machine: 30,
+            fuites: 30,
+            pluie: 50
+        };
+
+        function updateTotal() {
+            let total = 0;
+            const checkboxes = document.querySelectorAll('.task-check');
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    const task = checkbox.getAttribute('data-task');
+                    total += economies[task] || 0;
+                }
+            });
+            document.getElementById('totalLiters').innerText = total.toLocaleString() + ' Litres économisés';
+        }
+
+        // Ajouter les événements à toutes les checkboxes
+        document.querySelectorAll('.task-check').forEach(checkbox => {
+            checkbox.addEventListener('change', updateTotal);
+        });
+
+        updateTotal();
+    </script>
+</body>
+</html>

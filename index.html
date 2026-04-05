@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaÉco - Chaque goutte compte</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">💧 AquaÉco</div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#calculateur">Calculateur</a></li>
+                <li><a href="#conseils">Conseils</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#defi">Défi</a></li>
+                <li><a href="#classement">Classement</a></li>
+                <li><a href="#blog">Blog</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECTION ACCUEIL -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>Chaque goutte compte</h1>
+            <p>Préservons la ressource la plus précieuse de notre planète</p>
+            <div class="counter-box">
+                <h3>Eau économisée par la communauté</h3>
+                <div class="big-counter" id="waterCounter">0</div>
+                <p>litres</p>
+                <div class="counter-buttons">
+                    <button class="btn-small" onclick="addWater(10)">+10L</button>
+                    <button class="btn-small" onclick="addWater(50)">+50L</button>
+                    <button class="btn-small" onclick="addWater(100)">+100L</button>
+                    <button class="btn-reset" onclick="resetCounter()">Reset</button>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="comparison-card">
+                <div class="comparison-title">Avant / Après</div>
+                <div class="comparison-images">
+                    <div class="waste-box">
+                        <img src="images/robinet-gaspillage.jpg" alt="Robinet qui coule" onerror="this.style.display='none'">
+                        <span>Gaspillage</span>
+                        <small>15L/minute</small>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="save-box">
+                        <img src="images/robinet-economie.jpg" alt="Robinet fermé" onerror="this.style.display='none'">
+                        <span>Économie</span>
+                        <small>0L gaspillé</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÉTÉO DE L'EAU -->
+    <section class="water-weather">
+        <h2>Météo de l'eau en Tunisie</h2>
+        <div class="weather-dashboard">
+            <div class="weather-card">
+                <div class="weather-icon">📉</div>
+                <div class="weather-value">28%</div>
+                <div class="weather-label">Remplissage barrages</div>
+                <div class="weather-status critique">Niveau critique</div>
+            </div>
+            <div class="weather-card">
+                <div class="weather-icon">🚿</div>
+                <div class="weather-value">320L</div>
+                <div class="weather-label">Consommation moyenne</div>
+                <div class="weather-status warning">Trop élevée</div>
+            </div>
+            <div class="weather-card">
+                <div class="weather-icon">🎯</div>
+                <div class="weather-value">90L</div>
+                <div class="weather-label">Objectif idéal</div>
+                <div class="weather-status good">À atteindre</div>
+            </div>
+            <div class="weather-card">
+                <div class="weather-icon">⚠️</div>
+                <div class="weather-value">5 ans</div>
+                <div class="weather-label">Sécheresse</div>
+                <div class="weather-status critique">Urgence</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULATEUR -->
+    <section id="calculateur" class="calculator">
+        <h2>Calculateur de consommation</h2>
+        <div class="calc-container">
+            <div class="calc-inputs">
+                <div class="input-group">
+                    <span class="input-icon">🚿</span>
+                    <label>Douches par jour : <input type="number" id="douches" value="1" min="0"></label>
+                </div>
+                <div class="input-group">
+                    <span class="input-icon">⏱️</span>
+                    <label>Minutes par douche : <input type="number" id="tempsDouche" value="8" min="0"></label>
+                </div>
+                <div class="input-group">
+                    <span class="input-icon">🚰</span>
+                    <label>Robinet laissé couler (fois/jour) : <input type="number" id="robinet" value="5" min="0"></label>
+                </div>
+                <div class="input-group">
+                    <span class="input-icon">🧺</span>
+                    <label>Machines par semaine : <input type="number" id="machine" value="3" min="0"></label>
+                </div>
+                <button onclick="calculerEau()">Calculer ma consommation</button>
+            </div>
+            <div class="calc-result" id="calcResult">
+                <div class="result-badge">Votre bilan</div>
+                <p>Consommation : <span id="conso">0</span> litres/jour</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+                </div>
+                <p>Économies possibles : <span id="economie">0</span> litres/jour</p>
+                <p>Sur 1 an : <span id="an">0</span> litres</p>
+                <div class="equivalence" id="equivalence"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONSEILS PRATIQUES -->
+    <section id="conseils" class="tips">
+        <h2>Conseils pratiques</h2>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <h3>Salle de bain</h3>
+                <div class="before-after">
+                    <div class="before">❌ Douche 15 min = 180L</div>
+                    <div class="after">✅ Douche 5 min = 60L</div>
+                </div>
+                <p>Astuce : coupe l'eau pendant le savonnage</p>
+            </div>
+            <div class="tip-card">
+                <h3>Cuisine</h3>
+                <div class="before-after">
+                    <div class="before">❌ Eau qui coule</div>
+                    <div class="after">✅ Lavage en bac</div>
+                </div>
+                <p>Astuce : fais tremper puis rince</p>
+            </div>
+            <div class="tip-card">
+                <h3>Jardin</h3>
+                <div class="before-after">
+                    <div class="before">❌ Arrosage à midi</div>
+                    <div class="after">✅ Arrosage soir/matin</div>
+                </div>
+                <p>Astuce : récupère l'eau de pluie</p>
+            </div>
+        </div>
+
+        <!-- MINUTEUR -->
+        <div class="timer-section">
+            <h3>Minuteur anti-gaspillage</h3>
+            <div class="timer-container">
+                <div class="timer-display" id="timerDisplay">00:00</div>
+                <div class="timer-buttons">
+                    <button class="timer-btn start" onclick="startTimer()">Démarrer</button>
+                    <button class="timer-btn stop" onclick="stopTimer()">Arrêter</button>
+                    <button class="timer-btn reset" onclick="resetTimer()">Réinitialiser</button>
+                </div>
+                <p class="timer-tip">Objectif : moins de 5 minutes</p>
+                <div class="timer-message" id="timerMessage"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="quiz">
+        <h2>Es-tu un expert de l'eau ?</h2>
+        <div class="quiz-container">
+            <div class="quiz-progress" id="quizProgress">Question 1 / 5</div>
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+            <div class="score" id="score">Score : 0 / 5</div>
+            <button class="btn-next" onclick="nextQuestion()">Question suivante</button>
+        </div>
+    </section>
+
+    <!-- DÉFI -->
+    <section id="defi" class="challenge">
+        <h2>Défi 7 jours sans gaspillage</h2>
+        <div class="challenge-tracker">
+            <div class="challenge-header">
+                <span class="challenge-icon">📅</span>
+                <p>Coche chaque jour l'action réalisée</p>
+            </div>
+            <div class="days" id="days"></div>
+            <div class="challenge-stats">
+                <p>Ton progrès : <span id="progressPercent">0</span>%</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="challengeProgress" style="width:0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="share-section">
+            <h3>Partage ton astuce</h3>
+            <div class="share-box">
+                <input type="text" id="shareTip" placeholder="Ton astuce écolo...">
+                <button onclick="shareTip()">Partager</button>
+            </div>
+            <div class="comments">
+                <h4>Astuces de la communauté</h4>
+                <ul id="tipList"></ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLASSEMENT -->
+    <section id="classement" class="ranking">
+        <h2>Classement des économies</h2>
+        <div class="ranking-container">
+            <div class="ranking-card gold">
+                <div class="medal">🥇</div>
+                <div class="ranking-name">Utilisateur123</div>
+                <div class="ranking-liters">2,450 L</div>
+            </div>
+            <div class="ranking-card silver">
+                <div class="medal">🥈</div>
+                <div class="ranking-name">EcoWarrior</div>
+                <div class="ranking-liters">1,890 L</div>
+            </div>
+            <div class="ranking-card bronze">
+                <div class="medal">🥉</div>
+                <div class="ranking-name">WaterSaver</div>
+                <div class="ranking-liters">1,230 L</div>
+            </div>
+        </div>
+        <div class="add-score">
+            <p>Tu veux apparaître dans le classement ?</p>
+            <input type="text" id="userName" placeholder="Ton pseudo">
+            <input type="number" id="userSaved" placeholder="Litres économisés">
+            <button onclick="addToRanking()">Ajouter mon score</button>
+        </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" class="blog">
+        <h2>Actualités</h2>
+        <div class="blog-grid">
+            <article class="blog-card">
+                <div class="blog-emoji">🌍</div>
+                <h3>Pourquoi économiser l'eau ?</h3>
+                <p>L'eau douce ne représente que 2,5% de l'eau sur Terre. La situation est critique.</p>
+                <a href="#">Lire plus</a>
+            </article>
+            <article class="blog-card">
+                <div class="blog-emoji">🇹🇳</div>
+                <h3>Situation en Tunisie</h3>
+                <p>Les barrages sont à moins de 30% de leur capacité. Chaque geste compte.</p>
+                <a href="#">Lire plus</a>
+            </article>
+            <article class="blog-card">
+                <div class="blog-emoji">💡</div>
+                <h3>Solutions modernes</h3>
+                <p>Pommes de douche économes, récupérateurs d'eau, double chasse.</p>
+                <a href="#">Lire plus</a>
+            </article>
+        </div>
+    </section>
+
+    <!-- TÉLÉCHARGEMENT PDF -->
+    <section class="download-section">
+        <h2>Ressources gratuites</h2>
+        <div class="download-cards">
+            <div class="download-card" onclick="generatePDF('guide')">📄 Guide des 50 gestes</div>
+            <div class="download-card" onclick="generatePDF('affiche')">🖼️ Affiche à imprimer</div>
+            <div class="download-card" onclick="generatePDF('checklist')">✅ Checklist quotidienne</div>
+        </div>
+        <p class="pdf-note">Clique sur un PDF pour le générer et le télécharger</p>
+    </section>
+
+    <!-- CHATBOT -->
+    <div class="chatbot" id="chatbot">
+        <div class="chat-header" onclick="toggleChat()">
+            <span class="chat-avatar">💧</span>
+            AquaBot
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message bot">
+                <span class="msg-avatar">💧</span>
+                Salut ! Pose-moi une question sur l'eau.
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Ex: conseil douche">
+                <button onclick="chatReply()">Envoyer</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <span class="footer-icon">💧</span>
+            <p>Chaque goutte compte - Agissons ensemble pour préserver l'eau</p>
+            <p class="footer-small">contact@aquaeco.tn</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
